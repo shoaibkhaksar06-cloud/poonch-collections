@@ -1,0 +1,696 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item for POONCH COLLECTIONS",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "offerLabel": { "type": "string", "maxLength": 40 },
+        "offerEnabled": { "type": "boolean" },
+        "offerStartDate": { "type": "string", "maxLength": 20 },
+        "offerEndDate": { "type": "string", "maxLength": 20 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "specifications": { "type": "array", "items": { "type": "string" } },
+        "variations": { "type": "array", "items": { "type": "string" } },
+        "onSale": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "categoryId",
+        "subcategory",
+        "description",
+        "price",
+        "imageUrl",
+        "isAvailable",
+        "isFeatured",
+        "isNewArrival",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "bannerUrl": { "type": "string", "maxLength": 1000 },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "isFeatured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "subcategories": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "imageUrl", "isActive", "sortOrder"]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Publicly readable storefront configuration, banners, and WhatsApp Business number",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "businessDescription": { "type": "string", "maxLength": 1500 },
+        "contactNumber": { "type": "string", "maxLength": 30 },
+        "businessEmail": { "type": "string", "maxLength": 150 },
+        "businessAddress": { "type": "string", "maxLength": 300 },
+        "whatsappCountryCode": { "type": "string", "maxLength": 6 },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[1-9][0-9]{6,14}$"
+        },
+        "welcomeMessage": { "type": "string", "maxLength": 400 },
+        "orderMessageTemplate": { "type": "string", "maxLength": 800 },
+        "customRequestTemplate": { "type": "string", "maxLength": 800 },
+        "socialLinks": { "type": "object" },
+        "heroBanner": { "type": "object" },
+        "homepageSections": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "whatsappNumber",
+        "socialLinks",
+        "heroBanner",
+        "homepageSections",
+        "updatedAt"
+      ]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Private owner-only operational configuration",
+      "type": "object",
+      "properties": {
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "requireConfirmationNotice": { "type": "boolean" },
+        "appCheckSiteKey": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminNotes", "requireConfirmationNotice", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin user record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymous storefront engagement event such as whatsapp_click",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string", "enum": ["whatsapp_click"], "minLength": 1, "maxLength": 40 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "path": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "isCatalogPage": { "type": "boolean" },
+        "pulseActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "source", "path", "isCatalogPage", "pulseActive", "createdAt"]
+    },
+    "OrderStatusRecord": {
+      "title": "OrderStatusRecord",
+      "description": "Non-PII public order status lookup record by Order ID",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerFirstName": { "type": "string", "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "packed", "dispatched", "delivered", "cancelled"]
+        },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "totalAmountPkr": { "type": "number" },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "statusNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "customerFirstName",
+        "status",
+        "itemsSummary",
+        "totalAmountPkr",
+        "courierName",
+        "trackingNumber",
+        "statusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Complete customer order and invoice record stored in orders collection (owner-only read)",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "customerDetails": { "type": "object" },
+        "products": { "type": "array" },
+        "quantities": { "type": "object" },
+        "totalQuantity": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharges": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Bank Transfer / Advance", "WhatsApp Confirmation"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "pending", "paid", "cod_due", "refunded"]
+        },
+        "invoicePdfUrl": { "type": "string", "maxLength": 1500 },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "packed", "dispatched", "delivered", "cancelled"]
+        },
+        "accessToken": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "statusNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "invoiceNumber",
+        "customerDetails",
+        "products",
+        "quantities",
+        "totalQuantity",
+        "subtotal",
+        "discount",
+        "deliveryCharges",
+        "grandTotal",
+        "paymentMethod",
+        "paymentStatus",
+        "invoicePdfUrl",
+        "orderStatus",
+        "accessToken",
+        "courierName",
+        "trackingNumber",
+        "statusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicInvoice": {
+      "title": "PublicInvoice",
+      "description": "Capability-token-protected invoice view accessible via unique token link",
+      "type": "object",
+      "properties": {
+        "accessToken": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "brandName": { "type": "string", "maxLength": 100 },
+        "customerDetails": { "type": "object" },
+        "products": { "type": "array" },
+        "totalQuantity": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharges": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "maxLength": 30 },
+        "orderStatus": { "type": "string", "maxLength": 30 },
+        "invoicePdfUrl": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "accessToken",
+        "orderId",
+        "invoiceNumber",
+        "brandName",
+        "customerDetails",
+        "products",
+        "totalQuantity",
+        "subtotal",
+        "discount",
+        "deliveryCharges",
+        "grandTotal",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "invoicePdfUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and text review for a catalog product",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "reviewerName", "rating", "comment", "isApproved", "createdAt"]
+    },
+    "CustomerReview": {
+      "title": "CustomerReview",
+      "description": "Moderated storewide customer review & rating with optional Firebase Storage photo and admin-verified purchase status",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isVerifiedPurchase": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerName",
+        "rating",
+        "productName",
+        "productId",
+        "categoryId",
+        "comment",
+        "imageUrl",
+        "status",
+        "isVerifiedPurchase",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerComplaint": {
+      "title": "CustomerComplaint",
+      "description": "Customer support complaint or inquiry ticket (strict owner-only read for PII protection)",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Order inquiry",
+            "Product info",
+            "Delivery complaint",
+            "Damaged product",
+            "Wrong product",
+            "Return & exchange",
+            "General feedback"
+          ]
+        },
+        "productName": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["new", "under_review", "in_progress", "resolved", "rejected"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceId",
+        "customerName",
+        "customerPhone",
+        "orderNumber",
+        "category",
+        "productName",
+        "description",
+        "imageUrl",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReturnExchangeRequest": {
+      "title": "ReturnExchangeRequest",
+      "description": "Customer return or exchange request logged for admin review (strict owner-only read for PII protection)",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestType": { "type": "string", "enum": ["return", "exchange"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "orderNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "issueCategory": {
+          "type": "string",
+          "enum": [
+            "damaged_defective",
+            "incorrect_product",
+            "missing_item",
+            "exchange_variant",
+            "other"
+          ]
+        },
+        "issueDescription": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "under_review", "approved", "completed", "rejected"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceId",
+        "requestType",
+        "customerName",
+        "customerPhone",
+        "orderNumber",
+        "productName",
+        "issueCategory",
+        "issueDescription",
+        "imageUrl",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional homepage hero/slider banner",
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 400 },
+        "buttonText": { "type": "string", "maxLength": 60 },
+        "buttonDestination": { "type": "string", "maxLength": 300 },
+        "desktopImageUrl": { "type": "string", "maxLength": 1000 },
+        "mobileImageUrl": { "type": "string", "maxLength": 1000 },
+        "backgroundColor": { "type": "string", "maxLength": 30 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heading",
+        "description",
+        "buttonText",
+        "buttonDestination",
+        "desktopImageUrl",
+        "mobileImageUrl",
+        "backgroundColor",
+        "isActive",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomepageConfig": {
+      "title": "HomepageConfig",
+      "description": "Visual homepage builder layout and design system (draft and published)",
+      "type": "object",
+      "properties": {
+        "sections": { "type": "array", "items": { "type": "object" } },
+        "design": { "type": "object" },
+        "versionNote": { "type": "string", "maxLength": 200 },
+        "updatedByEmail": { "type": "string", "maxLength": 254 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sections", "design", "versionNote", "updatedByEmail", "updatedAt"]
+    },
+    "HomepageHistory": {
+      "title": "HomepageHistory",
+      "description": "Historical published homepage snapshots for rollback",
+      "type": "object",
+      "properties": {
+        "sections": { "type": "array", "items": { "type": "object" } },
+        "design": { "type": "object" },
+        "versionNote": { "type": "string", "maxLength": 200 },
+        "updatedByEmail": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sections", "design", "versionNote", "updatedByEmail", "createdAt"]
+    },
+    "WebsitePage": {
+      "title": "WebsitePage",
+      "description": "Editable storefront system and custom content pages",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "heroHeading": { "type": "string", "maxLength": 200 },
+        "heroDescription": { "type": "string", "maxLength": 800 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "bodyContent": { "type": "string", "maxLength": 12000 },
+        "faqItems": { "type": "array", "items": { "type": "object" } },
+        "isVisible": { "type": "boolean" },
+        "showInNav": { "type": "boolean" },
+        "showInFooter": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isSystemPage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "title",
+        "subtitle",
+        "heroHeading",
+        "heroDescription",
+        "heroImageUrl",
+        "bodyContent",
+        "faqItems",
+        "isVisible",
+        "showInNav",
+        "showInFooter",
+        "sortOrder",
+        "isSystemPage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Central media library asset metadata linked to Firebase Storage",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "url": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "folder": {
+          "type": "string",
+          "enum": ["products", "categories", "banners", "sections", "pages", "general"]
+        },
+        "linkedEntityType": { "type": "string", "maxLength": 40 },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "sizeBytes": { "type": "number" },
+        "mimeType": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "url",
+        "storagePath",
+        "folder",
+        "linkedEntityType",
+        "linkedEntityId",
+        "width",
+        "height",
+        "sizeBytes",
+        "mimeType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative activity audit log",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorUid", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products; public reads strictly limited to available products"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront categories; public reads strictly limited to active categories"
+    },
+    "/publicSettings/{documentId}": {
+      "schema": { "$ref": "#/entities/PublicSettings" },
+      "description": "Public storefront configuration, hero banner, and WhatsApp Business number"
+    },
+    "/adminSettings/{documentId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Private owner-only settings"
+    },
+    "/adminUsers/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized owner/admin records"
+    },
+    "/analytics/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Anonymous WhatsApp engagement events; write-only create for visitors, owner-only read"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Complete customer orders & invoices; strict PII protection (owner-only read/list)"
+    },
+    "/orderStatuses/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderStatusRecord" },
+      "description": "Non-PII public status mirror for /track-order exact Order ID lookup"
+    },
+    "/publicInvoices/{accessToken}": {
+      "schema": { "$ref": "#/entities/PublicInvoice" },
+      "description": "Capability-token-protected hosted invoice view; unguessable token required, list owner-only"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product customer reviews; public reads limited to approved reviews, creates validated against existing product"
+    },
+    "/customer_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/CustomerReview" },
+      "description": "Storewide moderated customer reviews & ratings; public reads strictly limited to approved reviews"
+    },
+    "/customer_complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/CustomerComplaint" },
+      "description": "Customer complaints and support inquiries; write-only create for visitors, strictly owner-only read/list/update"
+    },
+    "/return_exchange_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ReturnExchangeRequest" },
+      "description": "Return and exchange requests; write-only create for visitors, strictly owner-only read/list/update"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Promotional homepage banners; public reads limited to active banners"
+    },
+    "/homepageConfig/{configId}": {
+      "schema": { "$ref": "#/entities/HomepageConfig" },
+      "description": "Homepage builder layout and design config; published doc readable publicly, draft doc owner-only"
+    },
+    "/homepageHistory/{versionId}": {
+      "schema": { "$ref": "#/entities/HomepageHistory" },
+      "description": "Published homepage version history; strictly owner-only"
+    },
+    "/websitePages/{pageId}": {
+      "schema": { "$ref": "#/entities/WebsitePage" },
+      "description": "Website CMS pages; public reads limited to visible pages"
+    },
+    "/mediaLibrary/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Central media asset index; strictly owner-only"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Administrative action audit log; strictly owner-only"
+    }
+  }
+}
